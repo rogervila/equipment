@@ -8,7 +8,7 @@ sidebar_position: 1
 
 - Python 3.13, 3.14, or 3.15.
 - Windows, macOS, or Linux.
-- `pip` installed for the selected Python interpreter.
+- `uv` or `pip` for installation.
 - Network access when running `equipment new`, because the command downloads the current project template from GitHub.
 
 Check your interpreter:
@@ -22,6 +22,18 @@ On Windows, the Python launcher can select a version explicitly:
 ```bat
 py -3.14 --version
 ```
+
+## Install And Create A Project With uv
+
+```bash
+uv tool install equipment
+equipment new my-app
+cd my-app
+uv sync
+uv run python main.py
+```
+
+Run the generated tests with `uv run --extra dev python -m unittest discover -s tests -t .`.
 
 ## Install Equipment
 
@@ -104,7 +116,7 @@ cd my-app
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install .[dev]
-python -m unittest discover -s tests
+python -m unittest discover -s tests -t .
 ```
 
 On Windows PowerShell:
@@ -118,7 +130,7 @@ cd my-app
 py -3.14 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install .[dev]
-python -m unittest discover -s tests
+python -m unittest discover -s tests -t .
 ```
 
 Using `python -m ...` commands helps ensure that packages install into the same interpreter that runs the application.
@@ -128,7 +140,7 @@ Using `python -m ...` commands helps ensure that packages install into the same 
 Run the generated tests:
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s tests -t .
 ```
 
 Run optional entry points only when their dependencies are configured:

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75.0", "wheel>=0.45", "twine>=6.0"]
+requires = ["setuptools>=75.0", "wheel>=0.45"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -29,9 +29,6 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
-    "autopep8>=2,<3",
-    "flake8>=7.0.0,<8",
-    "pylint>=3,<4",
     "autopep8>=2,<3",
     "flake8>=7.0.0,<8",
     "coverage>=7,<8",

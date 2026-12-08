@@ -9,6 +9,8 @@ app.log().info(
     Welcome to {app.config.app.name()}
 
     First, install the project dependencies
+    $ uv sync
+    Or install into your active Python environment
     $ pip install .
 
     Do you need to run scheduled tasks?

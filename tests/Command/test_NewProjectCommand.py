@@ -31,6 +31,8 @@ def build_project_template_zip() -> bytes:
             archive_path = Path('equipment-main') / 'project' / relative_path
             zip_file.write(file_path, archive_path.as_posix())
 
+        zip_file.writestr('equipment-main/project/.venv/pyvenv.cfg', 'include-system-site-packages = false\n')
+
     return buffer.getvalue()
 
 
@@ -65,6 +67,7 @@ class NewProjectCommandTest(unittest.TestCase):
         self.assertTrue((project_path / 'tests' / 'test_mcpserver.py').is_file())
         self.assertTrue((project_path / 'README.md').is_file())
         self.assertTrue((project_path / '.env').is_file())
+        self.assertFalse((project_path / '.venv').exists())
         self.assertEqual(
             (project_path / '.env.example').read_text(encoding='utf-8'),
             (project_path / '.env').read_text(encoding='utf-8'),

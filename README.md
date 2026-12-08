@@ -14,10 +14,18 @@ Use Equipment when you want a practical application skeleton instead of a blank 
 
 - Python 3.13, 3.14, or 3.15.
 - Windows, macOS, or Linux.
-- `pip` for installation.
+- `uv` or `pip` for installation.
 - Optional external services depending on features: Redis for the Redis queue driver, S3-compatible storage for the S3 driver, and database drivers for MySQL or PostgreSQL.
 
 ## Install
+
+Install the CLI in an isolated environment with uv:
+
+```bash
+uv tool install equipment
+```
+
+For installation into an existing Python environment:
 
 ```bash
 python -m pip install equipment
@@ -26,6 +34,15 @@ python -m pip install equipment
 For an isolated command-line install, `pipx install equipment` also works when `pipx` is available.
 
 ## Create A Project
+
+```bash
+equipment new my-app
+cd my-app
+uv sync
+uv run python main.py
+```
+
+With pip:
 
 ```bash
 equipment new my-app
@@ -85,7 +102,7 @@ python main.py
 Run the generated tests:
 
 ```bash
-python -m unittest discover -s tests
+python -m unittest discover -s tests -t .
 ```
 
 Run the scheduler:
@@ -141,7 +158,18 @@ Important generated settings:
 
 ## Development And Maintenance
 
-Install the repository dependencies and run tests:
+From the repository root, sync the locked development environment, run tests, and build the wheel and source distribution:
+
+```bash
+uv sync --locked
+uv run --locked coverage run -m unittest discover -s tests
+uv run --locked coverage report
+uv build
+```
+
+Use `uv run --locked --python 3.14` to select a Python version. After editing dependencies in `requirements.txt` or `pyproject.toml`, refresh the lock with `uv lock`.
+
+With pip:
 
 ```bash
 python -m pip install -r requirements.txt

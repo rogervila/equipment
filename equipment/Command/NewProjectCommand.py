@@ -67,6 +67,7 @@ class NewProjectCommand(AbstractCommand):
                     'htmlcov',
                     'equipment',
                     'venv',
+                    '.venv',
                     '.env',
                     '.coverage',
                     '*.log',

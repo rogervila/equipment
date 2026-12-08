@@ -24,6 +24,16 @@ When changing code, config, templates, or docs, preserve all supported Python ve
 From the repository root:
 
 ```bash
+uv sync --locked
+uv run --locked coverage run -m unittest discover -s tests
+uv build
+```
+
+Pass `--python 3.13`, `--python 3.14`, or `--python 3.15` to `uv run` to select an interpreter. Run `uv lock` after changing dependency declarations.
+
+With pip:
+
+```bash
 python -m pip install -r requirements.txt
 python -m pip install coverage runtype faker
 python -m coverage run -m unittest discover -s tests
