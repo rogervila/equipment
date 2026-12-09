@@ -28,6 +28,18 @@ Equipment is less useful when you only need a single-file script, when you alrea
 
 ## Quick Start
 
+With uv:
+
+```bash
+uv tool install equipment
+equipment new my-app
+cd my-app
+uv sync
+uv run python main.py
+```
+
+With pip:
+
 ```bash
 python -m pip install equipment
 equipment new my-app
@@ -36,7 +48,7 @@ python -m pip install .
 python main.py
 ```
 
-Windows users can use the Python launcher:
+Windows users can use the Python launcher with pip:
 
 ```bat
 py -3.14 -m pip install equipment

@@ -114,7 +114,7 @@ website/                      ← Docusaurus documentation site
   package.json / package-lock.json ← npm dependencies (committed for Vercel)
   vercel.json                 ← Vercel routing + MIME type config
 
-pyproject.toml                ← Framework package metadata (version = CURRENT_VERSION placeholder)
+pyproject.toml                ← Framework package metadata and local development version
 requirements.txt              ← Framework runtime + test dependencies
 Makefile                      ← prepare / build / test targets
 build.sh / build.bat          ← Local build scripts
@@ -473,23 +473,20 @@ All environment variables with their defaults:
 Matrix: `{ubuntu-latest, windows-latest, macos-latest}` × `{3.13, 3.14, 3.15}`
 
 Steps:
-1. Install `requirements.txt` dependencies.
-2. Install `coverage runtype faker`.
-3. Run `python -m coverage run -m unittest discover -s tests`.
-4. (Ubuntu only) Build the package as 9.9.9, install it, then run the full generated project workflow: install, test, compile, run compiled main.
+1. Install uv and run the framework tests.
+2. On Ubuntu, build the source distribution and wheel. Use the local wheel in the template project, run its tests, then compile and run its bytecode.
 
 ### publish.yml (runs on tag push)
 
-1. Replaces `CURRENT_VERSION` placeholder in `pyproject.toml` with the git tag version.
-2. Also patches `project/pyproject.toml` to uncomment the equipment dependency line.
-3. Builds with `python -m build`.
-4. Uploads to PyPI via `twine` using `PYPI_TOKEN` secret.
+1. Extracts the release version from `GITHUB_REF`, replaces `0.0.0.dev0` in `pyproject.toml` (and `project/pyproject.toml`), and runs `make prepare`.
+2. Builds with `uv build` and checks the artifacts with Twine.
+3. Uploads to PyPI with `uv publish` using the `PYPI_TOKEN` secret.
 
 ---
 
 ## Package Build Details
 
-`pyproject.toml` uses `version = "CURRENT_VERSION"` as a placeholder. The CI pipeline and local build scripts use `sed` (Linux/macOS) or PowerShell string replacement (Windows) to substitute the real version before building.
+`pyproject.toml` declares `0.0.0.dev0` for local installs and builds. The publish workflow sets the release version in its checkout before building.
 
 `[tool.setuptools.dynamic]` reads dependencies from `requirements.txt` at build time.
 

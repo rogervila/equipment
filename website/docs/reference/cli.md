@@ -33,7 +33,16 @@ What it does:
 6. Replaces `PROJECT_NAME` in the generated `pyproject.toml` with `NAME`.
 7. Prompts before overwriting an existing directory.
 
-Example:
+Example with uv:
+
+```bash
+equipment new billing-api
+cd billing-api
+uv sync
+uv run python main.py
+```
+
+Example with pip:
 
 ```bash
 equipment new billing-api
@@ -42,7 +51,7 @@ python -m pip install .
 python main.py
 ```
 
-Windows example:
+Windows example with pip:
 
 ```powershell
 equipment new billing-api

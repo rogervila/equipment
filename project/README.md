@@ -10,6 +10,17 @@ This project was generated with Equipment. It includes configuration loading, de
 
 ## Install
 
+Use uv from the project root:
+
+```bash
+uv sync
+uv run python main.py
+```
+
+Use `uv sync --extra dev` to install development dependencies. Keep the generated `uv.lock` with your application for reproducible installs.
+
+With pip:
+
 ```bash
 python -m pip install .
 ```
@@ -64,14 +75,23 @@ With the `stdio` transport, never write to stdout (for example with `print()`): 
 
 ## Test
 
+With uv:
+
 ```bash
-python -m unittest discover -s tests
+uv run --extra dev coverage run -m unittest discover -s tests -t .
+uv run --extra dev coverage report
+```
+
+With pip, install the development dependencies as shown above, then run:
+
+```bash
+python -m unittest discover -s tests -t .
 ```
 
 With coverage installed:
 
 ```bash
-python -m coverage run -m unittest discover -s tests
+python -m coverage run -m unittest discover -s tests -t .
 python -m coverage report
 ```
 

@@ -22,7 +22,7 @@ class CompileCommand(AbstractCommand):
 
             output_path = Path(dist)
             output_resolved = output_path.resolve()
-            ignore_dirs = {'__pycache__', 'dist', 'tests', 'equipment'}
+            ignore_dirs = {'__pycache__', 'dist', 'tests', 'equipment', '.venv', 'venv'}
 
             for root, dirs, files in walk('.'):
                 root_path = Path(root)
@@ -30,6 +30,7 @@ class CompileCommand(AbstractCommand):
                     directory for directory in dirs
                     if directory not in ignore_dirs
                     and (root_path / directory).resolve() != output_resolved
+                    and not (root_path / directory / 'pyvenv.cfg').is_file()
                 ]
 
                 for file in files:

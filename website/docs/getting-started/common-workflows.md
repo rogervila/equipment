@@ -261,6 +261,16 @@ Before deployment, decide these values explicitly:
 
 Run a deployment-style smoke test:
 
+With uv:
+
+```bash
+uv sync --extra dev
+uv run --extra dev python -m unittest discover -s tests
+uv run python main.py
+```
+
+With pip:
+
 ```bash
 python -m pip install .
 python -m unittest discover -s tests
@@ -278,6 +288,18 @@ python main.pyc
 ## Upgrade Dependencies Safely
 
 Dependency upgrades should be their own change. Before upgrading, run the current tests to establish a baseline. After upgrading, run:
+
+With uv:
+
+```bash
+uv run coverage run -m unittest discover -s tests
+uv run coverage report
+cd project
+uv sync --extra dev
+uv run --extra dev python -m unittest discover -s tests
+```
+
+With pip:
 
 ```bash
 python -m coverage run -m unittest discover -s tests

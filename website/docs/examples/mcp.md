@@ -18,6 +18,16 @@ This walkthrough connects a new project to Claude Code with the default `stdio` 
 
 1. Create the project, and install it in a virtual environment:
 
+   With uv:
+
+   ```bash
+   equipment new my-app
+   cd my-app
+   uv sync
+   ```
+
+   With pip:
+
    ```bash
    equipment new my-app
    cd my-app
@@ -31,6 +41,15 @@ This walkthrough connects a new project to Claude Code with the default `stdio` 
    ```
 
 2. Check that the MCP server works, without any client:
+
+   With uv:
+
+   ```bash
+   uv run --extra dev python -m unittest tests.test_mcpserver
+   uv run fastmcp call mcpserver.py inspire
+   ```
+
+   With pip:
 
    ```bash
    python -m unittest tests.test_mcpserver
@@ -83,6 +102,14 @@ dependencies = [
 ```
 
 Install the generated project before running the MCP server:
+
+With uv:
+
+```bash
+uv sync
+```
+
+With pip:
 
 ```bash
 python -m pip install .

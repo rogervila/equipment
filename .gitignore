@@ -6,6 +6,7 @@ OLD_EQUIPMENT
 *.coverage
 *.cache
 *.log
+*.lock
 .DS_Store
 
 .tox/

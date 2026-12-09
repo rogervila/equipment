@@ -22,6 +22,14 @@ dependencies = [
 
 Install the generated project before running the web example:
 
+With uv:
+
+```bash
+uv sync
+```
+
+With pip:
+
 ```bash
 python -m pip install .
 ```
@@ -72,6 +80,14 @@ if __name__ == '__main__':
 The generated file creates the application container once at module import time. For many small apps, that is enough. For larger apps, keep the container creation in one module and import routers that depend on services.
 
 ## Run
+
+With uv:
+
+```bash
+uv run python web.py
+```
+
+With pip:
 
 ```bash
 python web.py
@@ -181,7 +197,7 @@ For service-level tests, call the service directly without HTTP. This keeps most
 
 Server starts but route cannot import `app`:
 
-Run from the generated project root or install the project with `python -m pip install .`.
+Run from the generated project root or install the project with `uv sync` or `python -m pip install .`.
 
 Port is already in use:
 

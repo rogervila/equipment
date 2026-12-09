@@ -24,6 +24,16 @@ When changing code, config, templates, or docs, preserve all supported Python ve
 From the repository root:
 
 ```bash
+uv sync
+uv run coverage run -m unittest discover -s tests
+uv build
+```
+
+Pass `--python 3.13`, `--python 3.14`, or `--python 3.15` to `uv run` to select an interpreter.
+
+With pip:
+
+```bash
 python -m pip install -r requirements.txt
 python -m pip install coverage runtype faker
 python -m coverage run -m unittest discover -s tests
@@ -49,7 +59,21 @@ python3.13 -m coverage run -m unittest discover -s tests
 
 ## Generated Project Validation
 
-After changing the template under `project/`, validate that the generated project still installs, tests, compiles, and runs:
+After changing the template under `project/`, validate that the generated project still installs, tests, compiles, and runs.
+
+With uv:
+
+```bash
+cd project
+uv sync --extra dev
+uv run --extra dev coverage run -m unittest
+cp .env.example .env
+uv run equipment compile dist
+cd dist
+../.venv/bin/python main.pyc
+```
+
+With pip:
 
 ```bash
 cd project
@@ -61,7 +85,7 @@ cd dist
 python main.pyc
 ```
 
-On Windows, use the Python launcher if needed:
+On Windows with pip, use the Python launcher if needed:
 
 ```powershell
 py -3.14 -m pip install .
