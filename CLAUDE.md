@@ -478,7 +478,7 @@ Steps:
 
 ### publish.yml (runs on tag push)
 
-1. Sets the package version from the git tag with `uv version --frozen`.
+1. Extracts the release version from `GITHUB_REF`, replaces `0.0.0.dev0` in `pyproject.toml` (and `project/pyproject.toml`), and runs `make prepare`.
 2. Builds with `uv build` and checks the artifacts with Twine.
 3. Uploads to PyPI with `uv publish` using the `PYPI_TOKEN` secret.
 

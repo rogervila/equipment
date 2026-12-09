@@ -25,9 +25,21 @@ jobs:
         with:
           version: "0.13.13"
 
+      - name: Get the version
+        id: get_version
+        run: echo "VERSION=${GITHUB_REF/refs\/tags\//}" >> "$GITHUB_OUTPUT"
+
       - name: Build and check release
         run: |
-          uv version --frozen "$GITHUB_REF_NAME"
+          shopt -s dotglob
+          echo 'Current version:'
+          echo "${{ steps.get_version.outputs.VERSION }}"
+          sed -ri -e 's!0\.0\.0\.dev0!${{ steps.get_version.outputs.VERSION }}!g' pyproject.toml
+          sed -ri -e 's!#equipment!equipment!g' project/pyproject.toml
+          sed -ri -e 's!0\.0\.0\.dev0!${{ steps.get_version.outputs.VERSION }}!g' project/pyproject.toml
+          echo 'pyproject.toml:'
+          cat pyproject.toml
+          make prepare
           uv build --python 3.13
           uvx twine check dist/*
 
