@@ -59,7 +59,21 @@ python3.13 -m coverage run -m unittest discover -s tests
 
 ## Generated Project Validation
 
-After changing the template under `project/`, validate that the generated project still installs, tests, compiles, and runs:
+After changing the template under `project/`, validate that the generated project still installs, tests, compiles, and runs.
+
+With uv:
+
+```bash
+cd project
+uv sync --extra dev
+uv run --extra dev coverage run -m unittest
+cp .env.example .env
+uv run equipment compile dist
+cd dist
+../.venv/bin/python main.pyc
+```
+
+With pip:
 
 ```bash
 cd project
@@ -71,7 +85,7 @@ cd dist
 python main.pyc
 ```
 
-On Windows, use the Python launcher if needed:
+On Windows with pip, use the Python launcher if needed:
 
 ```powershell
 py -3.14 -m pip install .

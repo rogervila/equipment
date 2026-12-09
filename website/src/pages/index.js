@@ -68,11 +68,13 @@ function QuickStartSection() {
               </p>
               <pre className={styles.codeBox}>
                 <code>
-                  <span className={styles.codeComment}># Install Equipment CLI</span>{'\n'}
-                  pip install equipment{'\n\n'}
-                  <span className={styles.codeComment}># Scaffold new project</span>{'\n'}
-                  equipment new my-app{'\n\n'}
-                  <span className={styles.codeComment}># Install app dependencies</span>{'\n'}
+                  <span className={styles.codeComment}># With uv</span>{'\n'}
+                  uv tool install equipment{'\n'}
+                  equipment new my-app{'\n'}
+                  cd my-app &amp;&amp; uv sync{'\n\n'}
+                  <span className={styles.codeComment}># Or with pip</span>{'\n'}
+                  pip install equipment{'\n'}
+                  equipment new my-app{'\n'}
                   cd my-app &amp;&amp; pip install .
                 </code>
               </pre>

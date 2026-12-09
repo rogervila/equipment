@@ -171,6 +171,7 @@ const config = {
                     "features/tests.md",
                     "features/compilation.md",
                     "examples/fastapi.md",
+                    "examples/mcp.md",
                     "reference/cli.md",
                     "reference/environment-variables.md",
                     "reference/maintenance.md",

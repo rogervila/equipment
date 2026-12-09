@@ -95,11 +95,26 @@ Mock network calls, Redis calls, S3 calls, email providers, and payment provider
 
 ## Run Generated Project Tests
 
+With uv:
+
+```bash
+uv run --extra dev python -m unittest discover -s tests
+```
+
+With uv and coverage:
+
+```bash
+uv run --extra dev coverage run -m unittest discover -s tests
+uv run --extra dev coverage report
+```
+
+With pip:
+
 ```bash
 python -m unittest discover -s tests
 ```
 
-With coverage:
+With pip and coverage:
 
 ```bash
 python -m pip install .[dev]
@@ -123,6 +138,16 @@ python -m unittest tests.app.test_Inspire.TestInspire.test_quote
 ## Run Repository Tests
 
 From the Equipment repository root:
+
+With uv:
+
+```bash
+uv sync
+uv run coverage run -m unittest discover -s tests
+uv run coverage report
+```
+
+With pip:
 
 ```bash
 python -m pip install -r requirements.txt

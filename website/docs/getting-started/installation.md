@@ -180,6 +180,11 @@ After a project exists, normal development does not require the `new` command. Y
 Equipment does not require a specific dependency manager. These are equivalent ways to use it:
 
 ```bash
+uv tool install equipment
+equipment new my-app
+```
+
+```bash
 python -m pip install equipment
 ```
 
@@ -202,7 +207,7 @@ Equipment requires Python 3.13 or newer and is tested on Python 3.13, 3.14, and 
 
 `equipment` command not found:
 
-Use `python -m pip show equipment` to confirm where it is installed. If the scripts directory is not on `PATH`, use a virtual environment or `pipx`.
+Use `python -m pip show equipment` (or `uv tool list`) to confirm where it is installed. If the scripts directory is not on `PATH`, use a virtual environment, `uv tool`, or `pipx`.
 
 Project creation fails before files are copied:
 
@@ -210,11 +215,11 @@ Check network access to GitHub. The `new` command downloads `https://github.com/
 
 Generated project install fails:
 
-Run `python -m pip install .` from inside the generated project directory and confirm that `README.md` and `pyproject.toml` are present.
+Run `uv sync` or `python -m pip install .` from inside the generated project directory and confirm that `README.md` and `pyproject.toml` are present.
 
 Imports fail with `ModuleNotFoundError: app`:
 
-Run commands from the generated project root, or install the generated project into the active environment with `python -m pip install .`. The generated code expects the project root to be importable.
+Run commands from the generated project root, or install the generated project into the active environment with `uv sync` or `python -m pip install .`. The generated code expects the project root to be importable.
 
 Redis worker fails to connect:
 
