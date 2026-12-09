@@ -31,7 +31,6 @@ jobs:
 
       - name: Build and check release
         run: |
-          shopt -s dotglob
           echo 'Current version:'
           echo "${{ steps.get_version.outputs.VERSION }}"
           sed -ri -e 's!0\.0\.0\.dev0!${{ steps.get_version.outputs.VERSION }}!g' pyproject.toml
@@ -41,7 +40,7 @@ jobs:
           cat pyproject.toml
           make prepare
           uv build --python 3.15
-          uvx twine check dist/*
+          uvx twine check dist/*.whl dist/*.tar.gz
 
       - name: Publish release
         env:
