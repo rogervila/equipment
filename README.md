@@ -158,16 +158,16 @@ Important generated settings:
 
 ## Development And Maintenance
 
-From the repository root, sync the locked development environment, run tests, and build the wheel and source distribution:
+From the repository root, sync the development environment, run tests, and build the wheel and source distribution:
 
 ```bash
-uv sync --locked
-uv run --locked coverage run -m unittest discover -s tests
-uv run --locked coverage report
+uv sync
+uv run coverage run -m unittest discover -s tests
+uv run coverage report
 uv build
 ```
 
-Use `uv run --locked --python 3.14` to select a Python version. After editing dependencies in `requirements.txt` or `pyproject.toml`, refresh the lock with `uv lock`.
+Use `uv run --python 3.14` to select a Python version.
 
 With pip:
 

@@ -11,4 +11,4 @@ build:
 	uv build
 
 test:
-	uv run --locked coverage run -m unittest discover -s tests
+	uv run coverage run -m unittest discover -s tests

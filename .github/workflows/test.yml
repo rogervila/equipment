@@ -26,7 +26,7 @@ jobs:
           version: "0.13.13"
 
       - name: Run tests
-        run: uv run --locked --python ${{ matrix.python-version }} coverage run -m unittest discover -s tests
+        run: uv run --python ${{ matrix.python-version }} coverage run -m unittest discover -s tests
 
       - name: Run project tests
         if: matrix.os == 'ubuntu-latest'
@@ -36,9 +36,9 @@ jobs:
           uv build
           cd project
           uv add --no-sync ../dist/equipment-*.whl
-          uv run --locked --extra dev coverage run -m unittest discover -s tests -t .
+          uv run --extra dev coverage run -m unittest discover -s tests -t .
           cp .env.example .env
-          uv run --locked equipment compile dist
+          uv run equipment compile dist
           test ! -e dist/.venv
           project_python="$PWD/.venv/bin/python"
           (cd dist && "$project_python" main.pyc)

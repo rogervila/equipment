@@ -473,7 +473,7 @@ All environment variables with their defaults:
 Matrix: `{ubuntu-latest, windows-latest, macos-latest}` × `{3.13, 3.14, 3.15}`
 
 Steps:
-1. Install uv and run the framework tests against `uv.lock`.
+1. Install uv and run the framework tests.
 2. On Ubuntu, build the source distribution and wheel. Use the local wheel in the template project, run its tests, then compile and run its bytecode.
 
 ### publish.yml (runs on tag push)
